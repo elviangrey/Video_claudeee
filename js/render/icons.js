@@ -3,6 +3,8 @@
 // or small procedural drawings.
 import { TILE_DEFS, T, D } from '../world/tiles.js';
 import { buildSprite, decoSprite, unitSprite, shade } from './sprites.js';
+import { ICON_ART } from './iconArt.js';
+import { KINGDOM_COLORS } from './palettes.js';
 
 const cache = new Map();
 const S = 16;
@@ -58,11 +60,14 @@ const ART = {
     'o..........o', 'oo........oo', 'oRo.oooo.oRo', '.oRoRRRRoRo.', '..oRRRRRRo..', '.oRWkRRkWRo.', '.oRRRRRRRRo.', '.oRRYYYYRRo.', '..oRYoYoRo..', '...oRRRRo...', '....oooo....'] },
   tabDisasters: { pal: { o: '#2a0a00', R: '#e8401a', Y: '#ffd23a', W: '#fff6c0' }, rows: [
     '.....o......', '....oRo.....', '...oRRo..o..', '...oRYRooRo.', '..oRRYRoRRo.', '.oRRYYRRRYo.', '.oRYYWYRYYRo', 'oRYYWWWYYYRo', 'oRYWWWWWYYRo', 'oRYYWWWYYRo.', '.ooooooooo..'] },
-  tabPowers: { pal: { o: '#1a1440', Y: '#ffe14a', y: '#e8a836', W: '#ffffff' }, rows: [
-    '.....oo.....', '.....oYo....', '....oYYo....', '...oYYo.....', '..oYYYoooo..', '.oYYYYYYYo..', '..ooooYYo...', '....oYYo....', '...oYYo.....', '...oYo......', '...oo.......'] },
+  tabPowers: { pal: { o: '#3a2a80', P: '#b48cff', W: '#ffffff', Y: '#ffe14a' }, rows: [
+    '.....o......', '....oPo.....', '....oPo...Y.', '.ooooWooo.YW', 'oPPPWWWPPPo.', '.ooooWooo...', '....oPo.....', '..Y.oPo.....', '.YWY.o......', '..Y.........'] },
   tabWorld: { pal: { o: '#0a1a30', B: '#3d8ad8', b: '#2a6ab8', G: '#5fbb3c', g: '#3f8f2e' }, rows: [
     '...oooooo...', '..oBBGGBBo..', '.oBGGGGBBbo.', 'oBBGGGBBBbbo', 'oBBBGBBGGbbo', 'oBBBBBGGGGbo', 'oBGGBBBGGbbo', 'oBGGGBBBbbbo', '.oBGBBBBbbo.', '..obbbbbbo..', '...oooooo...'] },
 };
+
+Object.assign(ART, ICON_ART);
+ART.grow.pal.W = '#ffffff';
 
 const artCache = {};
 function art(name) {
@@ -192,6 +197,16 @@ export function drawnIcon(key, fn) {
   const url = c.toDataURL();
   cache.set(k, url);
   return url;
+}
+
+/** Icon for a tool definition from powerDefs.js. */
+export function toolIcon(tool) {
+  const ic = tool.icon || {};
+  if (ic.tile !== undefined) return tileIcon(ic.tile, ic.glyph || null);
+  if (ic.deco) return decoIcon(ic.deco);
+  if (ic.unit) return unitIcon(ic.unit, KINGDOM_COLORS[{ human: 1, elf: 4, dwarf: 2, orc: 0, puffcap: 3 }[ic.unit] || 0]);
+  if (ic.art && ART[ic.art]) return artIcon(ic.art);
+  return artIcon('menu');
 }
 
 export function tabIcon(tab) {

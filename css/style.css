@@ -156,10 +156,10 @@ input[type=text]:focus { border-color: #000 var(--gold) var(--gold) #000; }
 .nw-line { display: flex; gap: 8px; align-items: center; }
 .nw-line .btn { min-height: 40px; padding: 4px 10px; }
 .dice { width: 44px; padding: 0 !important; }
-.dice .icon { width: 28px; height: 28px; }
+.dice .icon { width: 32px; height: 32px; }
 .preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 6px; }
 .preset-grid .btn { min-height: 56px; font-size: 11px; padding: 4px; flex-direction: column; gap: 2px; text-align: center; line-height: 1.15; }
-.preset-grid .btn .icon { width: 24px; height: 24px; }
+.preset-grid .btn .icon { width: 32px; height: 32px; }
 .preset-desc { color: var(--muted); font-size: 12px; min-height: 18px; margin-top: 6px; text-align: center; }
 .adv-toggle { width: 100%; margin-top: 12px; min-height: 36px !important; font-size: 12px; }
 .loading-bar { height: 18px; background: #14161a; border: 2px solid; border-color: var(--bevel-d) var(--bevel-l) var(--bevel-l) var(--bevel-d); position: relative; margin-top: 8px; }
@@ -187,16 +187,16 @@ input[type=text]:focus { border-color: #000 var(--gold) var(--gold) #000; }
 .minimap-wrap { position: absolute; right: calc(6px + var(--sar)); top: calc(52px + var(--sat)); padding: 3px; }
 .minimap-wrap canvas { display: block; width: 96px; height: 96px; image-rendering: pixelated; touch-action: none; }
 
-.toolchip { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(150px + var(--sab)); display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; font-weight: bold; font-size: 12px; text-shadow: 1px 1px 0 #000; white-space: nowrap; }
-.toolchip .btn { min-height: 30px; width: 30px; padding: 0; font-size: 14px; }
-.toolchip .icon { width: 20px; height: 20px; background-size: contain; image-rendering: pixelated; }
+.toolchip { position: absolute !important; left: 50%; transform: translateX(-50%); bottom: calc(100% + 10px); display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; font-weight: bold; font-size: 12px; text-shadow: 1px 1px 0 #000; white-space: nowrap; }
+.toolchip .btn { min-height: 32px; width: 32px; padding: 0; font-size: 14px; }
+.toolchip .icon { width: 32px; height: 32px; background-size: contain; image-rendering: pixelated; }
 
 .toolbar { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px calc(4px + var(--sar)) calc(4px + var(--sab)) calc(4px + var(--sal)); display: flex; flex-direction: column; gap: 4px; border-left: none; border-right: none; border-bottom: none; }
 .tools-row { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 6px; touch-action: pan-x; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #666 transparent; }
 .tools-row::-webkit-scrollbar { height: 4px; }
 .tools-row::-webkit-scrollbar-thumb { background: #666; }
 .toolbtn { width: 52px; height: 52px; min-height: 52px; flex: none; padding: 0; position: relative; }
-.toolbtn .icon { width: 36px; height: 36px; }
+.toolbtn .icon { width: 32px; height: 32px; }
 .toolbtn .label { display: none; }
 .toolbtn.locked .icon { opacity: .4; filter: grayscale(.7); }
 .toolbtn.locked::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'><path fill='%23111' d='M1 0h3v1h1v4H0V1h1z'/><path fill='%23ffd25a' d='M1 2h3v2H1z'/><path fill='%23999' d='M2 1h1v1H2z'/></svg>") no-repeat center/contain; }
@@ -206,7 +206,7 @@ input[type=text]:focus { border-color: #000 var(--gold) var(--gold) #000; }
 .brush-row .spacer { flex: 1; }
 .tabs-row { display: flex; gap: 4px; }
 .tabbtn { flex: 1; min-width: 0; height: 44px; min-height: 44px; padding: 0; }
-.tabbtn .icon { width: 28px; height: 28px; }
+.tabbtn .icon { width: 32px; height: 32px; }
 .tabbtn .label { display: none; }
 
 .tooltip { position: fixed; z-index: 900; max-width: 240px; padding: 8px 10px; font-size: 12px; line-height: 1.35; pointer-events: none;
@@ -240,7 +240,6 @@ input[type=text]:focus { border-color: #000 var(--gold) var(--gold) #000; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .toolbtn { width: 44px; height: 44px; min-height: 44px; }
-  .toolbtn .icon { width: 30px; height: 30px; }
+  .toolbtn .icon { width: 32px; height: 32px; }
   .tabbtn { height: 36px; min-height: 36px; }
-  .toolchip { bottom: calc(120px + var(--sab)); }
 }

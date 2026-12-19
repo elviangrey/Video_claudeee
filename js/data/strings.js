@@ -124,6 +124,7 @@ const en = {
   'game.toggle.on': '{name}: on',
   'game.toggle.off': '{name}: off',
   'game.cloudSpawned': 'A rain cloud drifts in',
+  'game.hint': 'Pick a tool below, then tap or drag on the world.',
 
   'month.0': 'Frostmoon', 'month.1': 'Thawmoon', 'month.2': 'Seedmoon',
   'month.3': 'Bloommoon', 'month.4': 'Sunmoon', 'month.5': 'Highmoon',
@@ -365,6 +366,7 @@ const ms = {
   'game.toggle.on': '{name}: hidup',
   'game.toggle.off': '{name}: mati',
   'game.cloudSpawned': 'Awan hujan datang',
+  'game.hint': 'Pilih alat di bawah, kemudian sentuh atau seret pada dunia.',
 
   'month.0': 'Bulan Fros', 'month.1': 'Bulan Cair', 'month.2': 'Bulan Benih',
   'month.3': 'Bulan Mekar', 'month.4': 'Bulan Suria', 'month.5': 'Bulan Tinggi',

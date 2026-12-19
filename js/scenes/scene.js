@@ -8,6 +8,7 @@ export class Scene {
   makeRoot(cls = '') {
     const el = document.createElement('div');
     el.className = 'screen ' + cls;
+    el.style.zIndex = String(this.app.stack.length); // overlays stack above what is under them
     this.app.ui.appendChild(el);
     this.el = el;
     return el;
