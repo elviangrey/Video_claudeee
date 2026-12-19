@@ -3,6 +3,7 @@
 import { Scene } from './scene.js';
 import { CONFIG } from '../config.js';
 import { t } from '../data/strings.js';
+import { getBackdrop } from './backdrop.js';
 import { h, button } from '../ui/widgets.js';
 
 export class LoadWorldScene extends Scene {
@@ -28,6 +29,9 @@ export class LoadWorldScene extends Scene {
       ),
     ));
   }
+  update(dt) { if (!this.isOverlay) getBackdrop(this.app).update(dt); }
+  get render() { return this.isOverlay ? undefined : (ctx) => getBackdrop(this.app).render(ctx); }
+
   back() { if (this.isOverlay) this.app.pop(); else this.app.goto('menu'); }
   onKeyDown(e) { if (e.code === 'Escape') this.back(); }
 }

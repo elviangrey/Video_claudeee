@@ -107,6 +107,11 @@ html, body {
 .row-ctrl { flex: 1 1 200px; display: flex; justify-content: flex-end; }
 .section-title { color: var(--gold); text-transform: uppercase; font-weight: bold; font-size: 12px; letter-spacing: 1px; margin: 14px 0 4px; text-shadow: 1px 1px 0 #000; }
 
+.row-seg { flex-direction: column; align-items: stretch; gap: 6px; }
+.row-seg .row-label { flex: none; }
+.row-seg .row-ctrl { flex: none; justify-content: stretch; }
+.row-seg .seg { width: 100%; flex-wrap: nowrap; }
+.row-seg .seg .btn { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .seg .btn { min-height: 36px; padding: 4px 10px; font-size: 12px; }
 .btn.toggle { min-width: 72px; min-height: 36px; font-size: 12px; }

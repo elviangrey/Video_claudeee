@@ -2,6 +2,7 @@
 import { Scene } from './scene.js';
 import { settings, setSetting } from '../core/settings.js';
 import { t } from '../data/strings.js';
+import { getBackdrop } from './backdrop.js';
 import { h, button, segmented, slider, toggle, row } from '../ui/widgets.js';
 import { sfx } from '../audio/sfx.js';
 
@@ -32,6 +33,9 @@ export class SettingsScene extends Scene {
     );
     this.el.appendChild(this.page);
   }
+
+  update(dt) { if (!this.isOverlay) getBackdrop(this.app).update(dt); }
+  get render() { return this.isOverlay ? undefined : (ctx) => getBackdrop(this.app).render(ctx); }
 
   back() {
     if (this.isOverlay) this.app.pop();

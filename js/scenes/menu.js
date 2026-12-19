@@ -4,11 +4,12 @@ import { CONFIG } from '../config.js';
 import { t } from '../data/strings.js';
 import { h, button, modal } from '../ui/widgets.js';
 import { renderPixelText } from '../render/pixelFont.js';
+import { getBackdrop } from './backdrop.js';
 
 export class MenuScene extends Scene {
   enter() {
     this.makeRoot('menu-screen');
-    this.stars = Array.from({ length: 120 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() }));
+    this.backdrop = getBackdrop(this.app);
     this.build();
   }
 
@@ -35,17 +36,6 @@ export class MenuScene extends Scene {
 
   onResize() { this.build(); }
 
-  render(ctx) {
-    const { width: w, height: hgt } = this.app;
-    const g = ctx.createLinearGradient(0, 0, 0, hgt);
-    g.addColorStop(0, '#0e1733'); g.addColorStop(1, '#2b3f6b');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, hgt);
-    const time = this.app.time;
-    const s = Math.max(1, Math.round(this.app.dpr));
-    for (const st of this.stars) {
-      const a = 0.4 + 0.6 * Math.abs(Math.sin(time * (0.5 + st.s) + st.x * 30));
-      ctx.fillStyle = `rgba(255,255,230,${a})`;
-      ctx.fillRect(Math.floor(st.x * w), Math.floor(st.y * hgt * 0.7), s, s);
-    }
-  }
+  update(dt) { this.backdrop.update(dt); }
+  render(ctx) { this.backdrop.render(ctx); }
 }

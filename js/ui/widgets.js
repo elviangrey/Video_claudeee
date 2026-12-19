@@ -86,7 +86,8 @@ export function toggle(value, onChange) {
 }
 
 export function row(label, control) {
-  return h('div', { class: 'row' }, h('label', { class: 'row-label' }, label), h('div', { class: 'row-ctrl' }, control));
+  const isSeg = control && control.classList && control.classList.contains('seg');
+  return h('div', { class: 'row' + (isSeg ? ' row-seg' : '') }, h('label', { class: 'row-label' }, label), h('div', { class: 'row-ctrl' }, control));
 }
 
 /** Modal dialog over everything. buttons: [{label, cls, onClick}] */
