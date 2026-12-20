@@ -7,6 +7,8 @@ import { Renderer } from '../render/renderer.js';
 import { Camera } from '../render/camera.js';
 import { Minimap } from '../render/minimap.js';
 import { Particles } from '../render/particles.js';
+import { Ambient } from '../render/ambient.js';
+import { drawVignette } from '../render/vignette.js';
 import { Simulation } from '../sim/simulation.js';
 import { Effects, RainCloud } from '../sim/effects.js';
 import { Hud } from '../ui/hud.js';
@@ -40,6 +42,8 @@ export class GameScene extends Scene {
     this.population = 0;
     this.langTick = 0;
     this.wind = (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 5);
+    this.renderer.wind = this.wind;
+    this.ambient = new Ambient(this);
 
     this.makeRoot('game-screen');
     this.hud = new Hud(this);
@@ -213,6 +217,8 @@ export class GameScene extends Scene {
     this.effects.frame(dt);
     this.particles.update(dt);
     this.camera.update(dt);
+    this.ambient.setView(this.camera, this.app.dpr);
+    this.ambient.update(dt);
     this.hudTimer = (this.hudTimer || 0) - dt;
     if (this.hudTimer <= 0) { this.hud.refresh(); this.hudTimer = 0.25; }
   }
@@ -221,10 +227,13 @@ export class GameScene extends Scene {
     const cam = this.camera;
     this.renderer.draw(ctx, cam, this.app.time);
     this.renderer.worldTransform(ctx, cam);
+    this.ambient.drawLow(ctx, this.view.weather);
     this.particles.draw(ctx);
     this.effects.draw(ctx);
+    this.ambient.drawHigh(ctx, this.view.weather);
     this.drawBrush(ctx);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    drawVignette(ctx, this.app.width, this.app.height);
     this.hud.drawMinimap();
   }
 

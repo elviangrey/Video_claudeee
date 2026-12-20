@@ -1,20 +1,28 @@
 // Chunk bookkeeping: which 32x32 tile blocks need redrawing, and where.
 import { CONFIG } from '../config.js';
 
+function full() { return { c0: 0, r0: 0, c1: CONFIG.CHUNK - 1, r1: CONFIG.CHUNK - 1 }; }
+function grow(d, c0, r0, c1, r1) {
+  if (!d) return { c0, r0, c1, r1 };
+  if (c0 < d.c0) d.c0 = c0; if (r0 < d.r0) d.r0 = r0;
+  if (c1 > d.c1) d.c1 = c1; if (r1 > d.r1) d.r1 = r1;
+  return d;
+}
+
 export class Chunk {
   constructor(cx, cy) {
     this.cx = cx; this.cy = cy;
+    // Two cached layers: ground (terrain, small decorations, shadows) and
+    // trees (used when zoomed out; zoomed in, trees are drawn live so they sway).
     this.canvas = null; this.ctx = null;
-    this.dirty = { c0: 0, r0: 0, c1: CONFIG.CHUNK - 1, r1: CONFIG.CHUNK - 1 };
+    this.tcanvas = null; this.tctx = null;
+    this.dirty = full();
+    this.tdirty = full();
     this.rendered = false;
   }
   addDirty(c0, r0, c1, r1) {
-    const d = this.dirty;
-    if (!d) this.dirty = { c0, r0, c1, r1 };
-    else {
-      if (c0 < d.c0) d.c0 = c0; if (r0 < d.r0) d.r0 = r0;
-      if (c1 > d.c1) d.c1 = c1; if (r1 > d.r1) d.r1 = r1;
-    }
+    this.dirty = grow(this.dirty, c0, r0, c1, r1);
+    this.tdirty = grow(this.tdirty, c0, r0, c1, r1);
   }
 }
 
@@ -47,7 +55,6 @@ export class ChunkGrid {
   }
 
   markAll() {
-    const CS = this.CS;
-    for (const c of this.chunks) c.dirty = { c0: 0, r0: 0, c1: CS - 1, r1: CS - 1 };
+    for (const c of this.chunks) { c.dirty = full(); c.tdirty = full(); }
   }
 }

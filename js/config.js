@@ -1,6 +1,6 @@
 // All tunable constants live here.
 export const CONFIG = {
-  VERSION: '0.3.0',
+  VERSION: '0.3.1',
 
   // Rendering
   TILE: 8,                 // art pixels per tile

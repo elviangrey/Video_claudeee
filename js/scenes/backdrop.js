@@ -3,6 +3,8 @@
 // screens so it does not regenerate on every page change.
 import { generateWorldSync } from '../world/worldGen.js';
 import { Renderer } from '../render/renderer.js';
+import { Ambient } from '../render/ambient.js';
+import { Particles } from '../render/particles.js';
 import { Camera } from '../render/camera.js';
 import { unitSprite, RACES, shadowSprite } from '../render/sprites.js';
 import { KINGDOM_COLORS } from '../render/palettes.js';
@@ -28,6 +30,10 @@ class Backdrop {
     this.world = generateWorldSync({ seed: randomSeed(), size: 'small', preset, forest: 60, water: preset === 'island' ? 30 : 45 });
     this.renderer = new Renderer(this.world);
     this.cam = new Camera(this.world.w * TS, this.world.h * TS);
+    this.particles = new Particles();
+    this.wind = 4;
+    this.renderer.wind = this.wind;
+    this.ambient = new Ambient(this);
     this.t = Math.random() * 100;
     this.walkers = [];
     this.bolt = null;
@@ -67,6 +73,9 @@ class Backdrop {
     const W = this.world.w * TS, H = this.world.h * TS;
     cam.x = W * (0.5 + 0.26 * Math.sin(this.t * 0.023));
     cam.y = H * (0.5 + 0.26 * Math.cos(this.t * 0.017));
+    this.ambient.setView(cam, this.app.dpr);
+    this.ambient.update(dt);
+    this.particles.update(dt);
 
     for (const u of this.walkers) {
       const dx = u.tx - u.x, dy = u.ty - u.y;
@@ -108,6 +117,8 @@ class Backdrop {
     const cam = this.cam;
     this.renderer.draw(ctx, cam, this.app.time);
     this.renderer.worldTransform(ctx, cam);
+    this.ambient.drawLow(ctx);
+    this.particles.draw(ctx);
     const sorted = this.walkers.slice().sort((a, b) => a.y - b.y);
     const sh = shadowSprite(5);
     for (const u of sorted) {
@@ -117,6 +128,7 @@ class Backdrop {
       ctx.drawImage(sh, x, y - 1);
       ctx.drawImage(spr, x, y - spr.height);
     }
+    this.ambient.drawHigh(ctx);
     if (this.bolt) {
       const a = Math.min(1, this.bolt.life / 0.2);
       ctx.globalAlpha = a;

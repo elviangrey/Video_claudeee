@@ -1,25 +1,17 @@
 // World effects that live for a while: rain clouds now; tornadoes, meteors
 // and friends arrive with the disasters update.
-import { buildSprite } from '../render/sprites.js';
+import { buildCloud } from '../render/cloudArt.js';
+import { mulberry32 } from '../world/noise.js';
 import { rainOnTile } from '../powers/terrainTools.js';
 import { settings } from '../core/settings.js';
 
-const CLOUD_ROWS = [
-  '.......oooooo...........',
-  '.....ooWWWWWWoo..ooo....',
-  '....oWWWWWWWWWWooWWWo...',
-  '..ooWWWWWWWWWWWWWWWWWo..',
-  '.oWWWWWWWWWWWWWWWWWWWWo.',
-  'oWWWWWWWWWWWWWWWWWWWWWWo',
-  'owwWWWWWWWWWWWWWWWWWWwwo',
-  'owwwwwwwWWWWWWWwwwwwwwwo',
-  '.ossssssssssssssssssssso',
-  '..oooooooooooooooooooo..',
-];
-let cloudSprite = null;
-function cloudSpr() {
-  if (!cloudSprite) cloudSprite = buildSprite(CLOUD_ROWS, { o: '#5a6a80', W: '#f2f5fa', w: '#d0d8e4', s: '#a8b4c4' });
-  return cloudSprite;
+let rainClouds = null;
+function cloudSpr(k) {
+  if (!rainClouds) {
+    const rnd = mulberry32(4242);
+    rainClouds = [0, 1, 2].map(() => buildCloud(rnd, 58 + Math.floor(rnd() * 10), 30, true));
+  }
+  return rainClouds[k % rainClouds.length];
 }
 
 export class RainCloud {
@@ -32,6 +24,7 @@ export class RainCloud {
     this.radius = 4; // tiles
     this.dead = false;
     this.bob = Math.random() * 6;
+    this.kind = (Math.random() * 3) | 0;
   }
 
   tick(dt, game) {
@@ -56,22 +49,20 @@ export class RainCloud {
       if (Math.random() > fade) continue;
       const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * this.radius * 8;
       const gx = this.x + Math.cos(a) * r, gy = this.y + Math.sin(a) * r * 0.7;
-      game.particles.emit({ x: gx, y: gy - 30, vx: -4, vy: 120, life: 0.5, color: '#a8d4ff', w: 1, h: 3, fade: false, groundY: gy,
-        onLand: (p) => game.particles.emit({ x: p.x - 1, y: p.y, life: 0.15, color: '#d8ecff', w: 3, h: 1 }) });
+      const vx = game.wind * 3;
+      game.particles.emit({ x: gx - vx * 0.25, y: gy - 30, vx, vy: 120, life: 0.5, color: Math.random() < 0.5 ? '#a8d4ff' : '#cfe6ff', w: 1, h: 3, fade: false, groundY: gy,
+        onLand: (p) => game.particles.emit({ x: p.x - 1, y: p.y, life: 0.18, color: '#d8ecff', w: 3, h: 1 }) });
     }
   }
 
   draw(ctx, game) {
-    const spr = cloudSpr();
+    const c = cloudSpr(this.kind);
     const fade = Math.max(0, Math.min(1, this.life / 3, (this.maxLife - this.life) / 1.5));
     const bob = Math.round(Math.sin(game.app.time * 1.5 + this.bob));
-    ctx.globalAlpha = 0.22 * fade;
-    ctx.fillStyle = '#000';
-    ctx.beginPath();
-    ctx.ellipse(Math.round(this.x), Math.round(this.y), 16, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 0.92 * fade;
-    ctx.drawImage(spr, Math.round(this.x - spr.width / 2), Math.round(this.y - 38 + bob));
+    ctx.globalAlpha = 0.2 * fade;
+    ctx.drawImage(c.shadow, Math.round(this.x - c.w / 2 + 6), Math.round(this.y - c.h * 0.55), c.w, Math.round(c.h * 0.6));
+    ctx.globalAlpha = 0.94 * fade;
+    ctx.drawImage(c.img, Math.round(this.x - c.w / 2), Math.round(this.y - 44 + bob));
     ctx.globalAlpha = 1;
   }
 }
